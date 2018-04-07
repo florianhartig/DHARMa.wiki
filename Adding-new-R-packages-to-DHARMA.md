@@ -13,4 +13,38 @@ Thus, to add new packages to DHARMa, there are currently two ways / ideas
 3. **Create a new simulate package** Generally, I have to say that it makes much more sense to me to add simulate functions to the respective packages. That being said, on an recent R hackathon, we have started toying around with the idea of a [simulate package](https://github.com/TheoreticalEcology/simulate) with the goal to provide a general simulate function, together with interfaces to the various regression packages that don't provide such a function. If you're interested to contribute to this project, get in touch. I can't say when and if this will be operational.  
 
 
+# Requirements for a simulate function
+
+_**Synopsis:** this short text explains properties and benefits of implementing a simulate function for regression packages_
+
+## What is a simulate function
+
+A simulate function allows creating new data based on the assumptions and parameters of a fitted statistical model
+
+## What are the benefits of providing a simulate functions 
+
+In my view, a simulate function is a very useful extension of any advanced regression package, as it allows to perform a number of essential tasks for technical validation, statistical validation, and non-parametric methods such as, among others,
+
+* Technical validation / unit tests
+* Power analysis
+* Analysis of bias or coverage
+* Calculations of CIs via parametric bootstrap
+* Simulated residuals implemented in DHARMa
+
+## What are the technical requirements of a simulate function
+
+The following is what I think would be sensible implementation guidelines
+
+* Signature and output format should conform to the existing implementations in glm and lme4, which is simulate(fittedModel, nsim, ...)
+* ... should ideally allow changing the conditioning of the data creation on all hierarchical levels of the model, which includes being able to condition on the REs, as well as possibly on things like zero-inflation etc.
+
+## How and where to implement the function 
+
+I think ideally simulate should be implemented in the regression packages, as only this ensures that it will be up to date with any changes to the regression models. 
+
+Nevertheless, in the absence of a simulate option for many packages, it may be useful to have an interim solution. We have started such a solution in https://github.com/TheoreticalEcology/simulate
+
+
+
+
 
