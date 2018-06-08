@@ -38,15 +38,18 @@ dharmaRes <- createDHARMa(simulatedResponse = sims, observedResponse = testData$
 plot(dharmaRes)
 ```
 
-# Requirements for a correctly implemented simulate function
+# Requirements for a correctly implemented simulate function for an entire model class
 
-_**Synopsis:** this short text explains properties and benefits of implementing a simulate function for regression packages_
+## What is a simulate function?
 
-## What is a simulate function
+A simulate function allows creating new data based on the assumptions and parameters of a fitted statistical model, e.g.
 
-A simulate function allows creating new data based on the assumptions and parameters of a fitted statistical model
+```
+fit <- glm(...)
+newData <- simulate(fit)
+```
 
-## What are the benefits of providing a simulate functions 
+## What are the benefits of providing a simulate functions for an entire model class
 
 In my view, a simulate function is a very useful extension of any advanced regression package, as it allows to perform a number of essential tasks for technical validation, statistical validation, and non-parametric methods such as, among others,
 
