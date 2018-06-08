@@ -8,12 +8,37 @@ Thus, to add new packages to DHARMa, there are currently three ways / ideas
 
 1. **Ask the maintainers** of the respective regression package to create a general simulate function, or create one yourself and make a pull request - once this is available, I can immediately add the package to DHARMa
 
-2. **Code a custom (non-general) simulate function:** as an interim solution, you can write a custom simulate function for the specific model you are working with. For a specific case, this shouldn't be particularly difficult - it will usually involve using the predict function and adding the random distribution, plus potentially drawing new data for the random effects or other hierarchical levels. Technically, you can either write a function to simulate data by hand and then use the createDHARMa function to read in simulations from your function into DHARMa, or code this as a local S3 function(i.e. as in myClass.simulate()). The latter is more convenient and allows you to use a wider range of options, but maybe requires a bit more testing. I will provide an example of this in the future.  
+2. **Code a custom (non-general) simulate function:** as an interim solution, you can write a custom simulate function for the specific model you are working with. For a specific case, this shouldn't be particularly difficult - it will usually involve using the predict function and adding the random distribution, plus potentially drawing new data for the random effects or other hierarchical levels. Technically, you can either write a function to simulate data by hand and then use the createDHARMa function to read in simulations from your function into DHARMa, or code this as a local S3 function(i.e. as in myClass.simulate()). The latter is more convenient and allows you to use a wider range of options, but maybe requires a bit more testing. An example of a quick-and-dirty hand-coded simulate function below
 
 3. **Create a new simulate package** Generally, I have to say that it makes much more sense to me to add simulate functions to the respective packages. That being said, on an recent R hackathon, we have started toying around with the idea of a [simulate package](https://github.com/TheoreticalEcology/simulate) with the goal to provide a general simulate function, together with interfaces to the various regression packages that don't provide such a function. If you're interested to contribute to this project, get in touch. I can't say when and if this will be operational.  
 
+# Quick-and-dirty handcoded simulations
 
-# Requirements for a simulate function
+```
+testData = createData(sampleSize = 50, randomEffectVariance = 0)
+fittedModel <- glm(observedResponse ~ Environment1, data = testData, family = "poisson")
+
+# in DHARMA, using the simulate.glm function of glm 
+sims = simulateResiduals(fittedModel)
+plot(sims, quantreg = FALSE)
+
+# Doing the same with a handcode simulate function. 
+# of course this code will only work with a 1-par glm model
+simulateMyfit <- function(n=10, fittedModel){
+  int = coef(fittedModel)[1]
+  slo = coef(fittedModel)[2]
+  pred = exp(int + slo * testData$Environment1)
+  predSim = replicate(n, rpois(length(pred), pred))
+  return(predSim)
+}
+
+sims = simulateMyfit(250, fittedModel)
+
+dharmaRes <- createDHARMa(simulatedResponse = sims, observedResponse = testData$observedResponse, fittedPredictedResponse = predict(fittedModel, type = "response"), integer = T)
+plot(dharmaRes)
+```
+
+# Requirements for a correctly implemented simulate function
 
 _**Synopsis:** this short text explains properties and benefits of implementing a simulate function for regression packages_
 
@@ -45,27 +70,6 @@ I think ideally simulate should be implemented in the regression packages, as on
 Nevertheless, in the absence of a simulate option for many packages, it may be useful to have an interim solution. We have started such a solution in https://github.com/TheoreticalEcology/simulate
 
 
-```testData = createData(sampleSize = 50, randomEffectVariance = 0)```
-```fittedModel <- glm(observedResponse ~ Environment1, data = testData, family = "poisson")```
-
-```# in DHARMA, using the simulate.glm function of glm ```
-```sims = simulateResiduals(fittedModel)```
-```plot(sims, quantreg = FALSE)```
-
-```# Doing the same with a handcode simulate function. ```
-```# of course this code will only work with a 1-par glm model```
-```simulateMyfit <- function(n=10, fittedModel){```
-  ```int = coef(fittedModel)[1]```
-  ```slo = coef(fittedModel)[2]```
-  ```pred = exp(int + slo * testData$Environment1)```
-  ```predSim = replicate(n, rpois(length(pred), pred))```
-  ```return(predSim)```
-```}```
-
-```sims = simulateMyfit(250, fittedModel)```
-
-```dharmaRes <- createDHARMa(simulatedResponse = sims, observedResponse = testData$observedResponse, fittedPredictedResponse = predict(fittedModel, type = "response"), integer = T)```
-```plot(dharmaRes)```
 
 
 
