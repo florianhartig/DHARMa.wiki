@@ -4,7 +4,7 @@ Adding new packages is easy when those package have a simulate function that all
 
 If such a function is not available, I might code one in exceptional cases, but generally, I have decided to keep this type of activity to a minimum within DHARMa. The reason is that, as explained below, a simulate has very broad applications, and is tightly connected to model code, so in terms of import, visibility, package development and maintenance, such a function is much better placed in the respective package than in DHARMa. 
 
-Thus, to add new packages to DHARMa, there are currently two ways / ideas 
+Thus, to add new packages to DHARMa, there are currently three ways / ideas 
 
 1. **Ask the maintainers** of the respective regression package to create a general simulate function, or create one yourself and make a pull request - once this is available, I can immediately add the package to DHARMa
 
