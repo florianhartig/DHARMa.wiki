@@ -45,6 +45,30 @@ I think ideally simulate should be implemented in the regression packages, as on
 Nevertheless, in the absence of a simulate option for many packages, it may be useful to have an interim solution. We have started such a solution in https://github.com/TheoreticalEcology/simulate
 
 
+```testData = createData(sampleSize = 50, randomEffectVariance = 0)```
+```fittedModel <- glm(observedResponse ~ Environment1, data = testData, family = "poisson")```
+
+```# in DHARMA, using the simulate.glm function of glm ```
+```sims = simulateResiduals(fittedModel)```
+```plot(sims, quantreg = FALSE)```
+
+```# Doing the same with a handcode simulate function. ```
+```# of course this code will only work with a 1-par glm model```
+```simulateMyfit <- function(n=10, fittedModel){```
+  ```int = coef(fittedModel)[1]```
+  ```slo = coef(fittedModel)[2]```
+  ```pred = exp(int + slo * testData$Environment1)```
+  ```predSim = replicate(n, rpois(length(pred), pred))```
+  ```return(predSim)```
+```}```
+
+```sims = simulateMyfit(250, fittedModel)```
+
+```dharmaRes <- createDHARMa(simulatedResponse = sims, observedResponse = testData$observedResponse, fittedPredictedResponse = predict(fittedModel, type = "response"), integer = T)```
+```plot(dharmaRes)```
+
+
+
 
 
 
