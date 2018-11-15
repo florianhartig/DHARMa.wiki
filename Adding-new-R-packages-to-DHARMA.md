@@ -1,8 +1,18 @@
 I receive a lot of [request for supporting further R packages with DHARMa](https://github.com/florianhartig/DHARMa/labels/packageSupport), so here a few general comments regarding this topic:
 
-Adding new packages is easy when those package have a simulate function that allows simulating new data from a fitted model (more explanations on utility and requirements of a simulate function below)
+Essential for adding new packages is 
 
-If such a function is not available, I might code one in exceptional cases, but generally, I have decided to keep this type of activity to a minimum within DHARMa. The reason is that, as explained below, a simulate has very broad applications, and is tightly connected to model code, so in terms of import, visibility, package development and maintenance, such a function is much better placed in the respective package than in DHARMa. 
+* a simulate function (ideally with the option to condition on REs) that allows simulating new data from a fitted model (more explanations on utility and requirements of a simulate function below). 
+
+Very desirable would be 
+
+* a predict function that allow to modify which REs are included in the predictions, or at least allows predicting unconditionally, i.e. without the random effect estimates
+
+Moreover, convenient would be 
+
+* support of all standard functions for lme4, in particular family(), ranef(), fixef(), coef(), model.frame() etc.
+
+If a simulate function is not available, I might code one in exceptional cases, but generally, I have decided to keep this type of activity to a minimum within DHARMa. The reason is that, as explained below, a simulate has very broad applications, and is tightly connected to model code, so in terms of import, visibility, package development and maintenance, such a function is much better placed in the respective package than in DHARMa. 
 
 Thus, to add new packages to DHARMa, there are currently three ways / ideas 
 
