@@ -47,6 +47,7 @@ sims = simulateMyfit(250, fittedModel)
 dharmaRes <- createDHARMa(simulatedResponse = sims, observedResponse = testData$observedResponse, fittedPredictedResponse = predict(fittedModel, type = "response"), integer = T)
 plot(dharmaRes)
 ```
+Another example [here](https://aosmith.rbind.io/2017/12/21/using-dharma-for-residual-checks-of-unsupported-models/#disqus_thread) 
 
 # Requirements for a correctly implemented simulate function for an entire model class
 
