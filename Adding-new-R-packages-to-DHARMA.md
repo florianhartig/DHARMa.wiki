@@ -22,7 +22,7 @@ Thus, to add new packages to DHARMa, there are currently three ways / ideas
 
 3. **Create a new simulate package** Generally, I have to say that it makes much more sense to me to add simulate functions to the respective packages. That being said, on an recent R hackathon, we have started toying around with the idea of a [simulate package](https://github.com/TheoreticalEcology/simulate) with the goal to provide a general simulate function, together with interfaces to the various regression packages that don't provide such a function. If you're interested to contribute to this project, get in touch. I can't say when and if this will be operational.  
 
-# Quick-and-dirty handcoded simulations
+# How to do hand-coded simulations for unsupported models
 
 As said above, if the model you want to check is not supported by DHARMa, you could still create simulations from the fitted model by hand and then read in those simulations into DHARMa for the respective checks. 
 
