@@ -24,6 +24,10 @@ Thus, to add new packages to DHARMa, there are currently three ways / ideas
 
 # Quick-and-dirty handcoded simulations
 
+As said above, if the model you want to check is not supported by DHARMa, you could still create simulations from the fitted model by hand and then read in those simulations into DHARMa for the respective checks. 
+
+The fact that the model is not supported means that it is likely that it doesn't provide a simulate functions. So we have to code this ourselves. Here is an example for a glm (which of course would have a built-in simulate function)
+
 ```
 testData = createData(sampleSize = 50, randomEffectVariance = 0)
 fittedModel <- glm(observedResponse ~ Environment1, data = testData, family = "poisson")
