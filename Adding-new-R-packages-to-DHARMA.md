@@ -1,12 +1,12 @@
-I receive a lot of [request for supporting further R packages with DHARMa](https://github.com/florianhartig/DHARMa/labels/packageSupport), so here a few general comments regarding this topic:
+I receive a lot of [request for supporting further R packages with DHARMa](https://github.com/florianhartig/DHARMa/labels/packageSupport), so here a few general technical comments regarding this topic:
 
 Essential for adding new packages is 
 
-* a simulate function (ideally with the option to condition on REs) that allows simulating new data from a fitted model (more explanations on utility and requirements of a simulate function below). 
+* a **simulate function** (ideally with the option to condition on REs) that allows simulating new data from a fitted model (more explanations on utility and requirements of a simulate function below). 
 
 Very desirable would be 
 
-* a predict function that allow to modify which REs are included in the predictions, or at least allows predicting unconditionally, i.e. without the random effect estimates
+* a **predict function** that allows modifying which REs are included in the predictions. The bare minimum is to be able to do predictions unconditionally, i.e. without the random effect estimates
 
 Moreover, convenient would be 
 
