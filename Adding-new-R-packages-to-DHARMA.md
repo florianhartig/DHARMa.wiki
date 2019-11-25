@@ -2,7 +2,7 @@ I receive a lot of [request for supporting further R packages with DHARMa](https
 
 Essential for adding new packages is 
 
-* a **simulate function** (ideally with the option to condition on REs) that allows simulating new data from a fitted model (more explanations on utility and requirements of a simulate function below). 
+* a **simulate function** (ideally with the option to condition on REs) that allows simulating new data from a fitted model (more explanations on utility and requirements of a simulate function in the [section below](https://github.com/florianhartig/DHARMa/wiki/Adding-new-R-packages-to-DHARMA#requirements-for-a-correctly-implemented-simulate-function-for-an-entire-model-class)). 
 
 Very desirable would be 
 
