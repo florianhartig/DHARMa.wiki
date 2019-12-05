@@ -1,16 +1,17 @@
 I receive a lot of [request for supporting further R packages with DHARMa](https://github.com/florianhartig/DHARMa/labels/packageSupport), so here a few general technical comments regarding this topic:
 
-Essential for adding new packages is 
+**Absolutely essential** for adding new packages is 
 
 * a **simulate function** (ideally with the option to condition on REs) that allows simulating new data from a fitted model (more explanations on utility and requirements of a simulate function in the [section below](https://github.com/florianhartig/DHARMa/wiki/Adding-new-R-packages-to-DHARMA#requirements-for-a-correctly-implemented-simulate-function-for-an-entire-model-class)). 
 
-Very desirable would be 
+* a **predict function**. Ideal would be again an option to modifying which REs are included in the predictions. If this option is not available, it would be preferable to do predictions unconditionally, i.e. without the random effect estimates (because of https://github.com/florianhartig/DHARMa/issues/43)
 
-* a **predict function** that allows modifying which REs are included in the predictions. The bare minimum is to be able to do predictions unconditionally, i.e. without the random effect estimates
+Moreover, it would be **very convenient** to have support for all standard functions for lme4, in particular 
 
-Moreover, convenient would be 
-
-* support of all standard functions for lme4, in particular family(), ranef(), fixef(), coef(), model.frame() etc.
+* family(),
+* model.frame()
+* coef() for fixed effect models
+* ranef() / fixef() for mixed effect models
 
 If a simulate function is not available, I might code one in exceptional cases, but generally, I have decided to keep this type of activity to a minimum within DHARMa. The reason is that, as explained below, a simulate has very broad applications, and is tightly connected to model code, so in terms of import, visibility, package development and maintenance, such a function is much better placed in the respective package than in DHARMa. 
 
