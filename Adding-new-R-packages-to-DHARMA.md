@@ -1,6 +1,6 @@
 I receive a lot of [request for supporting further R packages with DHARMa](https://github.com/florianhartig/DHARMa/labels/packageSupport), so here a few general technical comments regarding this topic:
 
-DHARMa interacts with packages through a number of wrapper functions which are in the file [compatibility.R](https://github.com/florianhartig/DHARMa/blob/master/DHARMa/R/compatibility.R). 
+DHARMa interacts with packages through a number of wrapper functions which are in the file [compatibility.R](https://github.com/florianhartig/DHARMa/blob/master/DHARMa/R/compatibility.R). You can see in this files which functions have to be defined. For each wrapper, there is a default function, which essentially assumes that S3 model functions work as for glm / lme4. If your model is currently unsupported, DHARMa will fall back on this functions. 
 
 **Absolutely essential** for adding new packages is 
 
