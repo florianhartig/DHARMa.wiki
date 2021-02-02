@@ -12,6 +12,7 @@ Moreover, it would be **very convenient** to have support for all standard funct
 * model.frame()
 * coef() for fixed effect models
 * ranef() / fixef() for mixed effect models
+* refit() which takes a new response and refits the model
 
 If a simulate function is not available, I might code one in exceptional cases, but generally, I have decided to keep this type of activity to a minimum within DHARMa. The reason is that, as explained below, a simulate has very broad applications, and is tightly connected to model code, so in terms of import, visibility, package development and maintenance, such a function is much better placed in the respective package than in DHARMa. 
 
