@@ -1,14 +1,24 @@
-# CRAN Update
+# Git workflow
 
-Check
+I consider the main git branch the development branch, and the CRAN releases the release branch, i.e. I don't have an extra release / dev branch on this repo. 
 
-https://cran.r-project.org/web/checks/check_results_DHARMa.html
+Thus, the usual workflow for a feature should be:
 
-http://www.wais.kamil.rzeszow.pl/checklist-for-an-r-package-update-in-cran/
+1) create feature branch
+2) implement feature
+3) update
+4) create PR, for more complicate issues ask for code review
+5) merge with main (dev) branch
 
-# Travis CI
+If a feature branch relates to an issue, I prefer to have the issue number in name of the branch (see existing branches)
 
+# Checks for CRAN Update
 
-https://github.com/benkeser/halplus/blob/master/.travis.yml
-https://github.com/lme4/lme4/blob/master/.travis.yml
-https://github.com/r-spatial/sf/blob/master/.travis.yml
+To prepare for a CRAN update, check first that all issues associated with this update are closed, and/or decide to push those to the next release.
+
+Then, update version/date info, and make sure there are no issues 
+
+* Local checks
+* GH Actions, all OS
+* https://cran.r-project.org/web/checks/check_results_DHARMa.html
+* All R versions on https://win-builder.r-project.org/upload.aspx
