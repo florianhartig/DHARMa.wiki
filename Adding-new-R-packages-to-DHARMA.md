@@ -36,7 +36,7 @@ Usually I write the wrapper function myself, it's enough that you provide the S3
 
 # Simulating new data by hand and reading this into DHARMa
 
-A simulate function allows creating new data based on the assumptions and parameters of a fitted statistical model, as in:
+If your model is not supported by DHARMa, you can still simulate data by hand and read this into DHARMa, allowing you to perform most of the residual checks implemented. This is easiest if your model already has a simulate function implemented, which allows creating new data based on the assumptions and parameters of a fitted statistical model, as in:
 
 ```
 fit <- glm(...)
