@@ -1,6 +1,6 @@
 I receive a lot of [request for supporting further R packages with DHARMa](https://github.com/florianhartig/DHARMa/labels/packageSupport), so here a few general technical comments regarding this topic:
 
-First of all, if you have an unsupported model, there are two options to create DHARMa residuals
+First of all, if you have an unsupported model, there are two options to create DHARMa residuals plots
 
 1. Making your package compatible with DHARMa
 2. Simulate new data from a fitted model by hand, and use the createDHARMa function to read those simulations into DHARMa 
