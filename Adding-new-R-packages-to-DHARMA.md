@@ -6,7 +6,7 @@ First of all, if you have an unsupported model, there are two options to create 
 2. Simulate new data from a fitted model by hand, and use the createDHARMa function to read those simulations into DHARMa 
 
 
-Option 1 obviously preferable, so I'll start with this, followed by the fallback option 2.
+If feasible, Option 1 obviously preferable, so I'll start with this, followed by the fallback option 2.
 
 # Integrating a package with DHARMa
 
