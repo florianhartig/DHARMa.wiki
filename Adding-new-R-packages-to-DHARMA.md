@@ -12,7 +12,7 @@ If feasible, Option 1 obviously preferable, so I'll start with this, followed by
 
 DHARMa interacts with other regression packages through a number of S3 wrapper functions which are available and described in the file [compatibility.R](https://github.com/florianhartig/DHARMa/blob/master/DHARMa/R/compatibility.R). 
 
-For each wrapper, there is a default function, which essentially assumes that the following S3 model functions are implemented and work as for glm / lme4. Here's an overview of the most important S3 functions that should be implemented for a new model class
+For each wrapper, there is a default function. These default functions essentially assume that the following functions / options are implemented and work as for glm / lme4. 
 
 * predict(object) - including type = response for GLMs, and ideally using the re.form syntax of lme4 to condition on REs
 * simulate(object) - ideally using the re.form syntax of lme4 to condition on REs
