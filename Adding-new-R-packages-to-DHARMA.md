@@ -23,14 +23,14 @@ For each wrapper, there is a default function. These default functions essential
 * model.frame(object), with response being in the 1st column
 
 
-If your model class behaves with regard of these functions as lm/glm/lme4, chances are good that DHARMA will work out of the box with this model class, even if a warning is produced. 
+If your model class implements these points identical to lm/glm/lme4, chances are good that DHARMA will work out of the box, even if a warning is produced. 
 
-In all other cases, you have to create a new S3 wrapper (e.g. getSimulations.YourClass) to extract simulations from the fitted model. My strong preference for these functions ist that:
+If that is not the case, you (or I) have to create a new S3 wrapper (e.g. getSimulations.YourClass) to extract simulations from the fitted model using your model syntax. Of course, this assumes that the respective functions / options are implemented by your model class in the first place. Regarding the latter, my strong preference is that:
 
-* DHARMa wrappers NEVER perform model calculations, they only deal with different function / variable names, i.e. DHARMa wrappers only deal with the interface
-* If a certain functionality is not included in the model, or if the functionality is faulty, I will not fix it on the DHARMa side by writing new code, this needs to be fixed by the developers.
+* I maintain the DHARMa wrappers, and DHARMa wrappers NEVER perform model-specific calculations, they only deal with with the interface (i.e. variable / function names)
+* If a certain functionality is not included in the original model class, or if the functionality is faulty, I will not fix it on the DHARMa side by writing new code, this needs to be fixed by the developers of the respective package.
 
-The sense of this policy is that functions related to a specific package should stay and be maintained with this package, not with DHARMa. 
+The sense of this separation of work is that functions related to a specific package should stay and be maintained with this package, not with DHARMa. 
 
 Usually I write the wrapper function myself, it's enough that you provide the S3 functions needed for DHARMa with your model, but of course you can also create a (tested) pull request with all the necessary wrapper functions, which would allow me to integrate your package seamlessly into DHARMa. 
 
