@@ -34,7 +34,7 @@ The sense of this policy is that functions related to a specific package should 
 
 Usually I write the wrapper function myself, it's enough that you provide the S3 functions needed for DHARMa with your model, but of course you can also create a (tested) pull request with all the necessary wrapper functions, which would allow me to integrate your package seamlessly into DHARMa. 
 
-# Simulating new data and reading this into DHARMa
+# Simulating new data by hand and reading this into DHARMa
 
 A simulate function allows creating new data based on the assumptions and parameters of a fitted statistical model, as in:
 
@@ -50,7 +50,7 @@ A simulate function is a very useful extension of any advanced regression packag
 * Calculations of CIs via parametric bootstrap
 * Simulated residuals implemented in DHARMa
 
-If your model / package already implements a simulate function, you can skip the rest of this section, and go on to the next sections. If a simulate function is not available, the best option would be to **Ask the maintainers** of the respective regression package to create a simulate function, or create one yourself and make a pull request. 
+If a simulate function is not available, the best option would be to **Ask the maintainers** of the respective regression package to create a simulate function, or create one yourself and make a pull request. 
 
 Note for developers: 
 
