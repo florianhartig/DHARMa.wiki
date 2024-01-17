@@ -1,4 +1,4 @@
-This page describes how to proceed in case you have problems, errors or question in your practical work with DHARMa:
+**This page describes how to proceed in case you have problems, errors or question in your practical work with DHARMa**
 
 ## How to ask for help
 
