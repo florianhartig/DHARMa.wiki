@@ -15,7 +15,7 @@ It goes without saying that it's easier to help if the question is well-structur
 3) DHARMa results
 4) Your question
 
-In case of anything complicated, in particular error messages that are not obvious, I would likely need a reproducible example. Please see here https://stackoverflow.com/questions/5963269/how-to-make-a-great-r-reproducible-example on how to create one. In case you don't want to share your data in public, create the example in public and send me the data privately via email. In many cases, however, it is possible to create a reduced example with just a part or a randomised version of your data. If that is possible, this option is preferred. 
+In case of anything complicated, in particular error messages that are not obvious, I would likely need a reproducible example. Please see here https://stackoverflow.com/questions/5963269/how-to-make-a-great-r-reproducible-example on how to create one. In case you don't want to share your data in public, create the example in public and send me the data privately via email. In many cases, however, it is possible to create a reduced example that produces the error / problem with just a part or a randomised version of your data. If that is possible, this option is preferred. 
  
 
 
