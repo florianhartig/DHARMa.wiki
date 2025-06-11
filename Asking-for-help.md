@@ -8,14 +8,14 @@ If you have concerns posting to a public forum you can also write to me via emai
 
 ## How to structure the question
 
-It goes without saying that it's easier to help if the question is well-structured and has all the info I need. For a typical question about residual interpretation, please send me at least:
+It is easier to help you if your question is well-structured and contains all the info we need to give an answer. Typically, this involves:
 
 1) Motivation of the study
-2) Your model and DHARMa code as you execute it
-3) DHARMa results
+2) Your model and DHARMa code as you execute it (ideally as a reproducible example, see below)
+3) DHARMa results / error messages
 4) Your question
 
-In case of anything complicated, in particular error messages that are not obvious, I would likely need a reproducible example. Please see here https://stackoverflow.com/questions/5963269/how-to-make-a-great-r-reproducible-example on how to create one. In case you don't want to share your data in public, create the example in public and send me the data privately via email. In many cases, however, it is possible to create a reduced example that produces the error / problem with just a part or a randomised version of your data. If that is possible, this option is preferred. 
+In case of anything complicated, in particular error messages that are not obvious, we need a **reproducible example**. Please see here https://stackoverflow.com/questions/5963269/how-to-make-a-great-r-reproducible-example on how to create one. In case you don't want to share your data in public, create the example in public and send me the data privately via email. In many cases, however, it is possible to create a reduced example that produces the error / problem with just a part or a randomised version of your data. If that is possible, this option is preferred. 
  
 
 
