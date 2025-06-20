@@ -1,3 +1,17 @@
+# Style guide
+
+
+* Function and Variable naming
+  * Use meaningful names
+  * Function and variable names in lowerCamelCase
+  * Get interfaces start with get ...
+
+* Help
+  * Help should be written in American English 
+  * Parameter descriptions should in lower case
+
+
+
 # Git workflow
 
 I consider the main git branch the development branch, and the CRAN releases the release branch, i.e. I don't have an extra release / dev branch on this repo. 
