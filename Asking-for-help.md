@@ -1,1 +1,1 @@
-This page has moved to [Asking for help and reporting issues](https://github.com/florianhartig/DHARMa/blob/master/CONTRIBUTING.md#asking-for-help-and-reporting-issues) in CONTRIBUTING.md.
+This page has moved to [Asking for help and reporting issues](https://florianhartig.github.io/DHARMa/CONTRIBUTING.html#asking-for-help-and-reporting-issues).
