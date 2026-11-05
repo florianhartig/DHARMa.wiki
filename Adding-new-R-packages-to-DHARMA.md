@@ -1,1 +1,1 @@
-This page has moved to [ADDING_PACKAGES.md](https://github.com/florianhartig/DHARMa/blob/master/ADDING_PACKAGES.md).
+This page has moved to [Adding support for new R packages to DHARMa](https://florianhartig.github.io/DHARMa/ADDING_PACKAGES.html).
